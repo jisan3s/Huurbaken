@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getDict, isLocale } from "@/lib/i18n";
+import { getDict, isLocale, pageAlternates } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return {
-    title: getDict(locale).privacy.title,
-    alternates: { canonical: `/${locale}/privacy`, languages: { nl: "/nl/privacy", en: "/en/privacy" } },
-  };
+  const d = getDict(locale).privacy;
+  return { title: d.title, description: d.description, alternates: pageAlternates(locale, "/privacy") };
 }
 
 export default async function Privacy({ params }: { params: Promise<{ locale: string }> }) {

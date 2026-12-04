@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import LeadForm from "@/components/LeadForm";
-import { getDict, isLocale } from "@/lib/i18n";
+import { getDict, isLocale, pageAlternates } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return {
-    title: getDict(locale).contactPage.title,
-    alternates: { canonical: `/${locale}/contact`, languages: { nl: "/nl/contact", en: "/en/contact" } },
-  };
+  const d = getDict(locale).contactPage;
+  return { title: d.title, description: d.description, alternates: pageAlternates(locale, "/contact") };
 }
 
 export default async function Contact({ params }: { params: Promise<{ locale: string }> }) {

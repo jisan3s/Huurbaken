@@ -2,12 +2,26 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Logo } from "./Logo";
 import type { Dict, Locale } from "@/lib/i18n";
 
 export default function Header({ locale, dict }: { locale: Locale; dict: Dict }) {
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+
+  // Escape closes the mobile menu and returns focus to the menu button.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
   const pathname = usePathname() || `/${locale}`;
   const rest = pathname.replace(/^\/(nl|en)/, "") || "";
 
@@ -43,11 +57,11 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Dict })
   return (
     <header className="sticky top-0 z-40 border-b border-line/80 bg-paper/90 backdrop-blur">
       <div className="container-x flex h-[4.5rem] items-center justify-between gap-4">
-        <Link href={`/${locale}`} aria-label="Huurbaken – home" className="shrink-0 rounded-lg">
+        <Link href={`/${locale}`} aria-label={dict.nav.home} className="shrink-0 rounded-lg">
           <Logo />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label={dict.nav.mainNav} className="hidden items-center gap-7 lg:flex">
           {links.map((l) => (
             <Link key={l.href} href={l.href} className="text-[0.95rem] font-medium text-navy-900/80 transition-colors hover:text-navy-900">
               {l.label}
@@ -65,6 +79,7 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Dict })
         <div className="flex items-center gap-2 lg:hidden">
           <LangSwitch />
           <button
+            ref={menuButton}
             type="button"
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -81,7 +96,7 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Dict })
 
       {open && (
         <div id="mobile-menu" className="border-t border-line bg-paper lg:hidden">
-          <nav aria-label="Mobile" className="container-x flex flex-col py-3">
+          <nav aria-label={dict.nav.mobileNav} className="container-x flex flex-col py-3">
             {links.map((l) => (
               <Link
                 key={l.href}

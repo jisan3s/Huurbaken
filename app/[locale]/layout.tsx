@@ -49,7 +49,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     url: SITE_URL,
     logo: `${SITE_URL}/logo-mark.svg`,
     description: dict.meta.description,
-    address: { "@type": "PostalAddress", streetAddress: "Friedrichstraße 100", postalCode: "10117", addressLocality: "Berlin", addressCountry: "DE" },
+    address: { "@type": "PostalAddress", streetAddress: "Musterstraße 12", postalCode: "10117", addressLocality: "Berlin", addressCountry: "DE" },
   };
 
   return (

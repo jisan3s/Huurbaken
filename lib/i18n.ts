@@ -25,12 +25,15 @@ const nl = {
     close: "Sluiten",
     language: "Taal",
     skip: "Direct naar de inhoud",
+    mainNav: "Hoofdmenu",
+    mobileNav: "Mobiel menu",
+    home: "Huurbaken – naar de homepage",
   },
   hero: {
     eyebrow: "Wij kopen verhuurd vastgoed",
     title: "Uw verhuurde pand verkopen? Wij kopen het direct.",
     lead:
-      "Geen makelaar, geen bezichtigingen en geen leegstand. Huurbaken koopt woningen en panden mét de huurders erin, rechtstreeks van de eigenaar.",
+      "Geen makelaar, geen bezichtigingen en geen leegstand. Huurbaken koopt woningen en panden mét de huurders erin, rechtstreeks van de eigenaar. Wij kopen in heel Nederland en Duitsland.",
     bullets: [
       "Vrijblijvend bod binnen 48 uur",
       "Geen makelaarskosten of verborgen kosten",
@@ -39,6 +42,8 @@ const nl = {
     formTitle: "Ontvang uw vrijblijvende bod",
     formSub: "Laat uw gegevens achter. Wij bellen of mailen u binnen één werkdag.",
     note: "Testwebsite – gebruik uitsluitend testgegevens.",
+    skylineAlt: "Illustratie van verhuurde grachtenpanden met een baken van licht",
+    statsLabel: "Kerncijfers",
   },
   stats: [
     { value: "48 uur", label: "tot uw eerste bod" },
@@ -110,6 +115,10 @@ const nl = {
         a: "Nee. Wij kopen uw pand mét de huurders erin. De huurovereenkomsten gaan over naar Huurbaken en de huurders merken weinig van de verkoop.",
       },
       {
+        q: "Waar kopen jullie vastgoed?",
+        a: "In heel Nederland en Duitsland. Huurbaken is een Duits bedrijf met een vast team voor verhuurders in Nederland, dus u spreekt Nederlands met ons.",
+      },
+      {
         q: "Wat kost het mij om een bod aan te vragen?",
         a: "Niets. Het bod is gratis en vrijblijvend. Bij verkoop rekent Huurbaken geen makelaarscourtage en geen verborgen kosten.",
       },
@@ -167,7 +176,7 @@ const nl = {
     submit: "Verstuur mijn aanvraag",
     sending: "Bezig met versturen...",
     successTitle: "Bedankt, wij hebben uw aanvraag ontvangen!",
-    successText: "Een medewerker neemt binnen één werkdag contact met u op. Controleer ook uw spam-map.",
+    successText: "Een medewerker neemt binnen één werkdag telefonisch of per e-mail contact met u op.",
     another: "Nog een pand aanmelden",
     serverError: "Er ging iets mis bij het versturen. Probeer het later opnieuw.",
     errors: {
@@ -182,7 +191,8 @@ const nl = {
   },
   about: {
     title: "Over Huurbaken",
-    lead: "Huurbaken is een Duitse vastgoedkoper die verhuurde woningen en gebouwen rechtstreeks van eigenaren koopt. Dit is een fictief bedrijf voor een bouwopdracht.",
+    description: "Huurbaken koopt verhuurde woningen en panden direct van eigenaren in Nederland en Duitsland. Lees hoe wij werken en wat wij beloven.",
+    lead: "Huurbaken is een Duitse vastgoedkoper die verhuurde woningen en gebouwen rechtstreeks van eigenaren koopt, in Nederland en Duitsland. Dit is een fictief bedrijf voor een bouwopdracht.",
     sections: [
       {
         title: "Waarom 'Huurbaken'?",
@@ -205,6 +215,7 @@ const nl = {
   },
   privacy: {
     title: "Privacybeleid",
+    description: "Welke gegevens Huurbaken vraagt, waarvoor wij ze gebruiken, hoe lang wij ze bewaren en welke rechten u heeft.",
     updated: "Laatst bijgewerkt: december 2026",
     intro: "Dit is een testwebsite van een fictief bedrijf. Er worden geen echte aanvragen verwerkt. Hieronder staat hoe een echte versie met uw gegevens om zou gaan.",
     sections: [
@@ -216,6 +227,7 @@ const nl = {
   },
   contactPage: {
     title: "Vraag uw bod aan",
+    description: "Vul het formulier in en ontvang binnen 48 uur een vrijblijvend bod op uw verhuurde woning of pand. Zonder makelaar, huurders blijven zitten.",
     lead: "Vul het formulier in en ontvang binnen 48 uur een vrijblijvend bod van Huurbaken.",
     sideTitle: "Liever eerst even bellen?",
     sideText: "Dit is een testwebsite, dus onderstaande gegevens zijn fictief.",
@@ -226,9 +238,25 @@ const nl = {
     company: "Bedrijf",
     legal: "Juridisch",
     privacy: "Privacybeleid",
+    impressum: "Impressum",
     rights: "Alle rechten voorbehouden.",
     fictional: "Fictief bedrijf, gemaakt voor een bouwopdracht.",
-    address: "Friedrichstraße 100, 10117 Berlin, Duitsland",
+    address: "Musterstraße 12, 10117 Berlin, Duitsland",
+  },
+  impressum: {
+    title: "Impressum",
+    description: "Wettelijke bedrijfsgegevens van Huurbaken GmbH (fictief) volgens de Duitse Digitale-Dienstenwet (§ 5 DDG).",
+    intro: "Huurbaken is een fictief bedrijf voor een bouwopdracht. Alle gegevens hieronder zijn voorbeeldgegevens; zo zou het verplichte Duitse impressum van een echte versie eruitzien.",
+    rows: [
+      { label: "Bedrijf", value: "Huurbaken GmbH" },
+      { label: "Adres", value: "Musterstraße 12, 10117 Berlin, Duitsland" },
+      { label: "Vertegenwoordigd door", value: "Max Mustermann (directeur)" },
+      { label: "Handelsregister", value: "Amtsgericht Charlottenburg, HRB 000000 (voorbeeld)" },
+      { label: "Btw-nummer", value: "DE000000000 (voorbeeld)" },
+      { label: "Telefoon", value: "+49 30 1234 5678" },
+      { label: "E-mail", value: "hallo@huurbaken.example" },
+      { label: "Verantwoordelijk voor de inhoud", value: "Max Mustermann, adres als boven" },
+    ],
   },
   notFound: {
     title: "Pagina niet gevonden",
@@ -256,12 +284,15 @@ const en: Dict = {
     close: "Close",
     language: "Language",
     skip: "Skip to content",
+    mainNav: "Main menu",
+    mobileNav: "Mobile menu",
+    home: "Huurbaken – go to the homepage",
   },
   hero: {
     eyebrow: "We buy rented property",
     title: "Selling your rented property? We buy it directly.",
     lead:
-      "No agent, no viewings and no vacancy. Huurbaken buys homes and buildings with the tenants in place, straight from the owner.",
+      "No agent, no viewings and no vacancy. Huurbaken buys homes and buildings with the tenants in place, straight from the owner. We buy throughout the Netherlands and Germany.",
     bullets: [
       "No-obligation offer within 48 hours",
       "No agent fees or hidden costs",
@@ -270,6 +301,8 @@ const en: Dict = {
     formTitle: "Get your no-obligation offer",
     formSub: "Leave your details. We will call or email you within one working day.",
     note: "Test website – please use test data only.",
+    skylineAlt: "Illustration of gabled rental houses with a beacon light",
+    statsLabel: "Key facts",
   },
   stats: [
     { value: "48 hours", label: "to your first offer" },
@@ -341,6 +374,10 @@ const en: Dict = {
         a: "No. We buy your property with the tenants in place. The leases transfer to Huurbaken and tenants hardly notice the sale.",
       },
       {
+        q: "Where do you buy property?",
+        a: "Throughout the Netherlands and Germany. Huurbaken is a German company with a dedicated team for landlords in the Netherlands, so you can speak Dutch or English with us.",
+      },
+      {
         q: "What does it cost me to request an offer?",
         a: "Nothing. The offer is free and non-binding. When you sell, Huurbaken charges no agent commission and no hidden costs.",
       },
@@ -398,7 +435,7 @@ const en: Dict = {
     submit: "Send my request",
     sending: "Sending...",
     successTitle: "Thank you, we have received your request!",
-    successText: "A team member will contact you within one working day. Please also check your spam folder.",
+    successText: "A team member will contact you by phone or email within one working day.",
     another: "Submit another property",
     serverError: "Something went wrong while sending. Please try again later.",
     errors: {
@@ -413,7 +450,8 @@ const en: Dict = {
   },
   about: {
     title: "About Huurbaken",
-    lead: "Huurbaken is a German property buyer that purchases rented homes and buildings directly from owners. This is a fictional company created for a build challenge.",
+    description: "Huurbaken buys rented homes and buildings directly from owners in the Netherlands and Germany. Read how we work and what we promise.",
+    lead: "Huurbaken is a German property buyer that purchases rented homes and buildings directly from owners in the Netherlands and Germany. This is a fictional company created for a build challenge.",
     sections: [
       {
         title: "Why 'Huurbaken'?",
@@ -436,6 +474,7 @@ const en: Dict = {
   },
   privacy: {
     title: "Privacy policy",
+    description: "What data Huurbaken asks for, what we use it for, how long we keep it and what your rights are.",
     updated: "Last updated: December 2026",
     intro: "This is a test website of a fictional company. No real enquiries are processed. Below is how a real version would handle your data.",
     sections: [
@@ -447,6 +486,7 @@ const en: Dict = {
   },
   contactPage: {
     title: "Request your offer",
+    description: "Fill in the form and receive a no-obligation offer for your rented home or building within 48 hours. No agent, tenants stay in place.",
     lead: "Fill in the form and receive a no-obligation offer from Huurbaken within 48 hours.",
     sideTitle: "Prefer to call first?",
     sideText: "This is a test website, so the details below are fictional.",
@@ -457,9 +497,25 @@ const en: Dict = {
     company: "Company",
     legal: "Legal",
     privacy: "Privacy policy",
+    impressum: "Legal notice (Impressum)",
     rights: "All rights reserved.",
     fictional: "Fictional company, created for a build challenge.",
-    address: "Friedrichstraße 100, 10117 Berlin, Germany",
+    address: "Musterstraße 12, 10117 Berlin, Germany",
+  },
+  impressum: {
+    title: "Legal notice (Impressum)",
+    description: "Legal company details of Huurbaken GmbH (fictional) as required by the German Digital Services Act (§ 5 DDG).",
+    intro: "Huurbaken is a fictional company created for a build challenge. All details below are placeholders; this is how the mandatory German legal notice of a real version would look.",
+    rows: [
+      { label: "Company", value: "Huurbaken GmbH" },
+      { label: "Address", value: "Musterstraße 12, 10117 Berlin, Germany" },
+      { label: "Represented by", value: "Max Mustermann (managing director)" },
+      { label: "Commercial register", value: "Amtsgericht Charlottenburg, HRB 000000 (placeholder)" },
+      { label: "VAT ID", value: "DE000000000 (placeholder)" },
+      { label: "Phone", value: "+49 30 1234 5678" },
+      { label: "Email", value: "hallo@huurbaken.example" },
+      { label: "Responsible for content", value: "Max Mustermann, address as above" },
+    ],
   },
   notFound: {
     title: "Page not found",
@@ -472,4 +528,12 @@ export const dictionaries: Record<Locale, Dict> = { nl, en };
 
 export function getDict(locale: Locale): Dict {
   return dictionaries[locale];
+}
+
+/** Canonical URL plus nl/en/x-default alternates for a page path such as "/contact" ("" = home). */
+export function pageAlternates(locale: Locale, path: string) {
+  return {
+    canonical: `/${locale}${path}`,
+    languages: { nl: `/nl${path}`, en: `/en${path}`, "x-default": `/nl${path}` },
+  };
 }

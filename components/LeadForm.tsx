@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { leadSchema, PROPERTY_TYPES, type ErrorCode } from "@/lib/schema";
 import type { Dict, Locale } from "@/lib/i18n";
 
@@ -21,6 +21,12 @@ export default function LeadForm({
   const f = dict.form;
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const successHeading = useRef<HTMLHeadingElement>(null);
+
+  // Move focus to the confirmation so keyboard and screen-reader users hear it.
+  useEffect(() => {
+    if (status === "done") successHeading.current?.focus();
+  }, [status]);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -47,6 +53,8 @@ export default function LeadForm({
         const key = String(issue.path[0]);
         if (!next[key]) next[key] = (issue.message as ErrorCode) in f.errors ? (issue.message as ErrorCode) : "required";
       }
+      // An empty required field should say "required", not "invalid format".
+      for (const k of ["email", "phone"] as const) if (next[k] && !raw[k].trim()) next[k] = "required";
       setErrors(next);
       setStatus("idle");
       const first = Object.keys(next)[0];
@@ -76,7 +84,7 @@ export default function LeadForm({
         <div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-full bg-canal text-white">
           <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
         </div>
-        <h3 className="text-2xl">{f.successTitle}</h3>
+        <h3 ref={successHeading} tabIndex={-1} className="text-2xl outline-none">{f.successTitle}</h3>
         <p className="mt-2 text-slate-text">{f.successText}</p>
         <button type="button" onClick={() => setStatus("idle")} className="btn-ghost mt-5 !py-2.5">
           {f.another}
@@ -181,7 +189,7 @@ export default function LeadForm({
       <p role="alert" className="text-sm font-medium text-red-700" hidden={status !== "error"}>
         {status === "error" ? f.serverError : null}
       </p>
-      <p className="text-center text-xs text-slate-text/80">{f.testNote}</p>
+      <p className="text-center text-xs text-slate-text">{f.testNote}</p>
     </form>
   );
 }

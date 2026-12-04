@@ -2,15 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LogoMark } from "@/components/Logo";
-import { getDict, isLocale } from "@/lib/i18n";
+import { getDict, isLocale, pageAlternates } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return {
-    title: getDict(locale).about.title,
-    alternates: { canonical: `/${locale}/over-ons`, languages: { nl: "/nl/over-ons", en: "/en/over-ons" } },
-  };
+  const d = getDict(locale).about;
+  return { title: d.title, description: d.description, alternates: pageAlternates(locale, "/over-ons") };
 }
 
 export default async function About({ params }: { params: Promise<{ locale: string }> }) {

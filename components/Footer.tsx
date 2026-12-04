@@ -24,6 +24,7 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Dict })
           <h2 className="font-sans text-sm font-semibold uppercase tracking-[0.12em] !text-white">{dict.footer.legal}</h2>
           <ul className="mt-4 space-y-2.5 text-[0.95rem]">
             <li><Link className="hover:text-amber-beacon" href={`/${locale}/privacy`}>{dict.footer.privacy}</Link></li>
+            <li><Link className="hover:text-amber-beacon" href={`/${locale}/impressum`}>{dict.footer.impressum}</Link></li>
           </ul>
         </div>
       </div>

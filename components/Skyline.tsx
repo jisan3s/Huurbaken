@@ -28,9 +28,9 @@ function gablePath(h: House) {
   }
 }
 
-export default function Skyline({ className = "" }: { className?: string }) {
+export default function Skyline({ className = "", label }: { className?: string; label: string }) {
   return (
-    <svg viewBox="0 0 440 320" className={className} role="img" aria-label="Illustration of gabled rental houses with a beacon light">
+    <svg viewBox="0 0 440 320" className={className} role="img" aria-label={label}>
       <defs>
         <radialGradient id="glow" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor="#F4A62A" stopOpacity="0.85" />

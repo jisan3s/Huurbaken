@@ -57,7 +57,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 </li>
               ))}
             </ul>
-            <Skyline className="mt-10 hidden h-auto w-full max-w-md lg:block" />
+            <Skyline className="mt-10 hidden h-auto w-full max-w-md lg:block" label={d.hero.skylineAlt} />
           </div>
 
           <div className="rise rounded-3xl bg-paper p-6 text-ink shadow-2xl shadow-black/30 sm:p-8" style={{ animationDelay: "0.12s" }} id="aanvraag">
@@ -69,7 +69,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       </section>
 
       {/* STATS */}
-      <section aria-label="Key facts" className="border-b border-line bg-white">
+      <section aria-label={d.hero.statsLabel} className="border-b border-line bg-white">
         <dl className="container-x grid grid-cols-2 gap-y-6 py-8 md:grid-cols-4">
           {d.stats.map((s) => (
             <div key={s.label} className="flex flex-col-reverse px-2 text-center md:border-r md:border-line md:last:border-0">
