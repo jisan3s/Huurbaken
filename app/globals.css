@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #091c2e;
+  --color-navy-900: #0f2a43;
+  --color-navy-800: #17395a;
+  --color-navy-700: #234d77;
+  --color-amber-beacon: #f4a62a;
+  --color-amber-deep: #c9820b;
+  --color-amber-soft: #fdeccb;
+  --color-canal: #2b7a78;
+  --color-canal-soft: #dcefed;
+  --color-paper: #f8f5ef;
+  --color-paper-2: #efe9dd;
+  --color-ink: #1d2a38;
+  --color-slate-text: #475667;
+  --color-line: #e3ddd0;
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    color: var(--color-navy-900);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-amber-beacon);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-all duration-200;
+}
+
+@layer components {
+  .btn-primary {
+    @apply btn bg-amber-beacon text-navy-950 shadow-sm hover:bg-[#ffb73f] hover:shadow-md active:translate-y-px;
+  }
+  .btn-dark {
+    @apply btn bg-navy-900 text-white hover:bg-navy-800;
+  }
+  .btn-ghost {
+    @apply btn border border-navy-900/20 text-navy-900 hover:bg-navy-900/5;
+  }
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply text-sm font-semibold uppercase tracking-[0.14em] text-canal;
+  }
+  .field {
+    @apply block w-full rounded-xl border border-line bg-white px-4 py-3 text-base text-ink shadow-sm placeholder:text-slate-text/60 focus:border-navy-700 focus:outline-none focus:ring-2 focus:ring-amber-beacon/60;
+  }
+}
+
+@keyframes beacon-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.25); }
+}
+.beacon-pulse { transform-origin: center; transform-box: fill-box; animation: beacon-pulse 3.2s ease-in-out infinite; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.7s ease-out both; }
