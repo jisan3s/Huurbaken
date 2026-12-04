@@ -92,4 +92,24 @@ Lighthouse (production build): Accessibility 100, Best Practices 100, SEO 100; P
 
 ## How it was built
 
-Built with an AI coding agent (Claude Code) as a pair: the agent wrote and refactored code, while every change was checked in a real browser (form flows in both languages, 390 px / 768 px / desktop, keyboard and screen-reader labels), with Lighthouse, and against the live Netlify deploy before it was considered done.
+I built Huurbaken with an AI coding agent (Claude Code). The agent wrote and refactored most of the code; I set the direction, made the product calls and decided when something was done. Nothing counted as finished until it was verified in a real browser and on the live deploy.
+
+**How I worked**
+
+1. **Build** a feature with the agent, in small reviewable steps.
+2. **Verify** it the way a visitor would: in a real browser, in both languages, at 390 px, 768 px and desktop, with the keyboard, and on the live Netlify site, not only locally.
+3. **Review** the whole site against the brief by having the agent audit it in three roles: a property owner, a QA engineer and a hiring reviewer, scoring each and listing issues by severity, with "could not verify" instead of guesses.
+4. **Fix** the top issues, re-test, and commit each fix separately with a message that explains why.
+
+**What that loop caught**
+
+- **Leads were not reaching the business.** The form showed "received" while leads only went to a server log. Leads now go to Netlify Forms, and the success message only appears when a lead was actually accepted. Verified with a test lead in the Netlify dashboard.
+- **Navigation jumped to the wrong section.** Opening About or switching language scrolled halfway down the page. The root cause was a `scroll-padding-top` (80 px) larger than the sticky header (72 px), which made Next.js treat each new page as off-screen. Fixed at the source, not patched per link.
+- **Accessibility gaps** a quick look would miss: low-contrast brand colours, English screen-reader labels on Dutch pages, no Escape on the mobile menu, focus lost after submitting. Lighthouse accessibility went from 97 to 100.
+- **Unknown URLs** fell through to Next.js's unstyled 404; they now get the branded, localized page.
+
+**Decisions that were mine**
+
+- Netlify for hosting, with GitHub-connected deploys so every push goes live.
+- Netlify Forms as the default lead channel (no keys needed), with Resend and Supabase as optional extras.
+- Presenting Huurbaken as a **Dutch** company (Amsterdam office, KvK details), although the brief describes a German one, because the site is aimed at Dutch landlords and Dutch is the default language.
