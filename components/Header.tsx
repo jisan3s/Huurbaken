@@ -26,6 +26,7 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Dict })
           <Link
             key={l}
             href={`/${l}${rest}`}
+            scroll={false}
             hrefLang={l}
             lang={l}
             aria-current={active ? "true" : undefined}

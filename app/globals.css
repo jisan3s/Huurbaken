@@ -22,7 +22,9 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    /* Must not exceed the sticky header height (h-[4.5rem]); Next.js treats content
+       starting above this padding as off-screen and scrolls past it on navigation. */
+    scroll-padding-top: 4.5rem;
   }
   body {
     background: var(--color-paper);
