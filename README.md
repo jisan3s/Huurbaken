@@ -59,11 +59,13 @@ npm run dev      # http://localhost:3000  (redirects to /nl or /en by browser la
 npm run build && npm start
 ```
 
-## Deploy (Vercel)
+## Deploy (Netlify)
+
+Live at https://huurbaken.netlify.app. Build settings come from `netlify.toml`; Netlify detects Next.js automatically (API route and proxy included).
 
 1. Push this repo to GitHub.
-2. Import it at vercel.com/new (framework is detected automatically).
-3. Optionally add the env vars from `.env.example`, then deploy. HTTPS is automatic.
+2. In Netlify, import the repo (Add new project → Import an existing project → GitHub).
+3. Optionally add the env vars from `.env.example` under Site configuration → Environment variables, then deploy. HTTPS is automatic.
 
 ## SEO and quality
 
