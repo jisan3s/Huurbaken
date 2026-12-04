@@ -116,7 +116,7 @@ const nl = {
       },
       {
         q: "Waar kopen jullie vastgoed?",
-        a: "In heel Nederland, van Groningen tot Maastricht. Huurbaken is een Nederlands bedrijf met een vast aanspreekpunt per regio.",
+        a: "In heel Nederland, van Groningen tot Maastricht. Huurbaken is een Duits bedrijf met een eigen kantoor in Amsterdam en een vast aanspreekpunt per regio.",
       },
       {
         q: "Wat kost het mij om een bod aan te vragen?",
@@ -192,7 +192,7 @@ const nl = {
   about: {
     title: "Over Huurbaken",
     description: "Huurbaken koopt verhuurde woningen en panden direct van eigenaren in heel Nederland. Lees hoe wij werken en wat wij beloven.",
-    lead: "Huurbaken is een Nederlandse vastgoedkoper die verhuurde woningen en gebouwen rechtstreeks van eigenaren koopt, in heel Nederland. Dit is een fictief bedrijf voor een bouwopdracht.",
+    lead: "Huurbaken is een Duitse vastgoedkoper die vanuit een eigen kantoor in Amsterdam verhuurde woningen en gebouwen rechtstreeks van eigenaren koopt, in heel Nederland. Dit is een fictief bedrijf voor een bouwopdracht.",
     sections: [
       {
         title: "Waarom 'Huurbaken'?",
@@ -238,21 +238,23 @@ const nl = {
     company: "Bedrijf",
     legal: "Juridisch",
     privacy: "Privacybeleid",
-    companyInfo: "Bedrijfsgegevens",
+    companyInfo: "Bedrijfsgegevens (Impressum)",
     rights: "Alle rechten voorbehouden.",
     fictional: "Fictief bedrijf, gemaakt voor een bouwopdracht.",
-    address: "Voorbeeldstraat 12, 1012 AB Amsterdam, Nederland",
+    address: "Kantoor Nederland: Voorbeeldstraat 12, 1012 AB Amsterdam. Huurbaken GmbH, gevestigd in Berlijn, Duitsland.",
   },
   companyInfo: {
-    title: "Bedrijfsgegevens",
-    description: "Bedrijfsgegevens van Huurbaken B.V. (fictief): adres, KvK-nummer en btw-identificatienummer.",
-    intro: "Huurbaken is een fictief bedrijf voor een bouwopdracht. Alle gegevens hieronder zijn voorbeeldgegevens; zo zouden de verplichte bedrijfsgegevens van een echte versie eruitzien.",
+    title: "Bedrijfsgegevens (Impressum)",
+    description: "Bedrijfsgegevens van Huurbaken GmbH (fictief): Duitse vennootschap in Berlijn met een kantoor in Amsterdam. Handelsregister, KvK-vestiging en btw-nummer.",
+    intro: "Huurbaken is een fictief bedrijf voor een bouwopdracht. Alle gegevens hieronder zijn voorbeeldgegevens; zo zouden het verplichte Duitse impressum en de Nederlandse vestigingsgegevens van een echte versie eruitzien.",
     rows: [
-      { label: "Bedrijf", value: "Huurbaken B.V." },
-      { label: "Adres", value: "Voorbeeldstraat 12, 1012 AB Amsterdam, Nederland" },
-      { label: "Directeur", value: "Jan Jansen" },
-      { label: "KvK-nummer", value: "00000000 (voorbeeld)" },
-      { label: "Btw-identificatienummer", value: "NL000000000B01 (voorbeeld)" },
+      { label: "Bedrijf", value: "Huurbaken GmbH" },
+      { label: "Statutaire zetel", value: "Musterstraße 12, 10117 Berlin, Duitsland" },
+      { label: "Kantoor Nederland", value: "Voorbeeldstraat 12, 1012 AB Amsterdam" },
+      { label: "Directeur", value: "Max Mustermann" },
+      { label: "Handelsregister", value: "Amtsgericht Charlottenburg, HRB 000000 (voorbeeld)" },
+      { label: "KvK-nummer vestiging Nederland", value: "00000000 (voorbeeld)" },
+      { label: "Btw-identificatienummer", value: "DE000000000 (voorbeeld)" },
       { label: "Telefoon", value: "+31 20 123 4567" },
       { label: "E-mail", value: "hallo@huurbaken.example" },
     ],
@@ -374,7 +376,7 @@ const en: Dict = {
       },
       {
         q: "Where do you buy property?",
-        a: "Throughout the Netherlands, from Groningen to Maastricht. Huurbaken is a Dutch company with a dedicated contact for each region, and you can speak Dutch or English with us.",
+        a: "Throughout the Netherlands, from Groningen to Maastricht. Huurbaken is a German company with its own office in Amsterdam and a dedicated contact for each region, and you can speak Dutch or English with us.",
       },
       {
         q: "What does it cost me to request an offer?",
@@ -450,7 +452,7 @@ const en: Dict = {
   about: {
     title: "About Huurbaken",
     description: "Huurbaken buys rented homes and buildings directly from owners throughout the Netherlands. Read how we work and what we promise.",
-    lead: "Huurbaken is a Dutch property buyer that purchases rented homes and buildings directly from owners throughout the Netherlands. This is a fictional company created for a build challenge.",
+    lead: "Huurbaken is a German property buyer that, from its own office in Amsterdam, purchases rented homes and buildings directly from owners throughout the Netherlands. This is a fictional company created for a build challenge.",
     sections: [
       {
         title: "Why 'Huurbaken'?",
@@ -496,21 +498,23 @@ const en: Dict = {
     company: "Company",
     legal: "Legal",
     privacy: "Privacy policy",
-    companyInfo: "Company details",
+    companyInfo: "Company details (Impressum)",
     rights: "All rights reserved.",
     fictional: "Fictional company, created for a build challenge.",
-    address: "Voorbeeldstraat 12, 1012 AB Amsterdam, the Netherlands",
+    address: "Netherlands office: Voorbeeldstraat 12, 1012 AB Amsterdam. Huurbaken GmbH, registered in Berlin, Germany.",
   },
   companyInfo: {
-    title: "Company details",
-    description: "Company details of Huurbaken B.V. (fictional): address, Chamber of Commerce (KvK) number and VAT ID.",
-    intro: "Huurbaken is a fictional company created for a build challenge. All details below are placeholders; this is how the mandatory company details of a real version would look.",
+    title: "Company details (Impressum)",
+    description: "Company details of Huurbaken GmbH (fictional): a German company registered in Berlin with an office in Amsterdam. Commercial register, Dutch KvK branch and VAT ID.",
+    intro: "Huurbaken is a fictional company created for a build challenge. All details below are placeholders; this is how the mandatory German legal notice and Dutch branch details of a real version would look.",
     rows: [
-      { label: "Company", value: "Huurbaken B.V." },
-      { label: "Address", value: "Voorbeeldstraat 12, 1012 AB Amsterdam, the Netherlands" },
-      { label: "Managing director", value: "Jan Jansen" },
-      { label: "Chamber of Commerce (KvK)", value: "00000000 (placeholder)" },
-      { label: "VAT ID", value: "NL000000000B01 (placeholder)" },
+      { label: "Company", value: "Huurbaken GmbH" },
+      { label: "Registered office", value: "Musterstraße 12, 10117 Berlin, Germany" },
+      { label: "Netherlands office", value: "Voorbeeldstraat 12, 1012 AB Amsterdam" },
+      { label: "Managing director", value: "Max Mustermann" },
+      { label: "Commercial register", value: "Amtsgericht Charlottenburg, HRB 000000 (placeholder)" },
+      { label: "Dutch branch (KvK)", value: "00000000 (placeholder)" },
+      { label: "VAT ID", value: "DE000000000 (placeholder)" },
       { label: "Phone", value: "+31 20 123 4567" },
       { label: "Email", value: "hallo@huurbaken.example" },
     ],

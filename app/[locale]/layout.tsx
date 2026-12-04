@@ -49,7 +49,14 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     url: SITE_URL,
     logo: `${SITE_URL}/logo-mark.svg`,
     description: dict.meta.description,
-    address: { "@type": "PostalAddress", streetAddress: "Voorbeeldstraat 12", postalCode: "1012 AB", addressLocality: "Amsterdam", addressCountry: "NL" },
+    legalName: "Huurbaken GmbH",
+    address: { "@type": "PostalAddress", streetAddress: "Musterstraße 12", postalCode: "10117", addressLocality: "Berlin", addressCountry: "DE" },
+    location: {
+      "@type": "Place",
+      name: "Huurbaken – kantoor Nederland",
+      address: { "@type": "PostalAddress", streetAddress: "Voorbeeldstraat 12", postalCode: "1012 AB", addressLocality: "Amsterdam", addressCountry: "NL" },
+    },
+    areaServed: { "@type": "Country", name: "Netherlands" },
   };
 
   return (

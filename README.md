@@ -1,6 +1,6 @@
 # Huurbaken
 
-Website for **Huurbaken**, a fictional Dutch company that buys rented homes and buildings directly from their owners.
+Website for **Huurbaken**, a fictional German company (Huurbaken GmbH, Berlin) that buys rented homes and buildings directly from their owners, through its own office in Amsterdam.
 Primary goal: **property owners leave their details so Huurbaken can contact them.**
 
 Built for the Marstark 24-Hour Build Challenge. Everything (logo, copy, illustration) is original. Test data only.
@@ -8,8 +8,8 @@ Built for the Marstark 24-Hour Build Challenge. Everything (logo, copy, illustra
 - **Live:** https://huurbaken.netlify.app (redirects to `/nl` or `/en` by browser language)
 - **Repository:** https://github.com/jisan3s/Huurbaken
 - **Languages:** Dutch (default) and English, with a language switch that keeps you on the same page (`/nl/...`, `/en/...`)
-- **Market:** buys rented homes and buildings throughout the Netherlands
-- **Pages:** Home (hero + lead form, why, how it works, what we buy, FAQ, CTA), About, Contact (full lead form), Privacy, Company details (KvK, VAT), branded 404
+- **Company and market:** German company as the brief specifies, with a Netherlands office in Amsterdam; buys rented homes and buildings throughout the Netherlands
+- **Pages:** Home (hero + lead form, why, how it works, what we buy, FAQ, CTA), About, Contact (full lead form), Privacy, Company details (German Impressum plus Dutch KvK branch), branded 404
 
 ## Stack
 
@@ -112,4 +112,4 @@ I built Huurbaken with an AI coding agent (Claude Code). The agent wrote and ref
 
 - Netlify for hosting, with GitHub-connected deploys so every push goes live.
 - Netlify Forms as the default lead channel (no keys needed), with Resend and Supabase as optional extras.
-- Presenting Huurbaken as a **Dutch** company (Amsterdam office, KvK details), although the brief describes a German one, because the site is aimed at Dutch landlords and Dutch is the default language.
+- Keeping Huurbaken a **German company** as the brief says, but giving it a Dutch office in Amsterdam (+31 phone, KvK branch): the site speaks to Dutch landlords in Dutch, so they get a local address and phone number, while the legal page shows both the German registration (Impressum) and the Dutch branch.
