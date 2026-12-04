@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Huurbaken forms</title><meta name="robots" content="noindex" /></head>
+  <body>
+    <!--
+      Static form definition for Netlify Forms. Netlify only detects forms in static HTML,
+      so this mirrors the React lead form. app/api/leads/route.ts validates each lead and
+      then POSTs it here (URL-encoded, form-name=lead). Keep the field names in sync with lib/schema.ts.
+    -->
+    <form name="lead" method="POST" data-netlify="true" netlify-honeypot="website" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="tel" name="phone" />
+      <input type="text" name="city" />
+      <input type="text" name="address" />
+      <input type="text" name="propertyType" />
+      <input type="text" name="units" />
+      <textarea name="message"></textarea>
+      <input type="text" name="consent" />
+      <input type="text" name="locale" />
+      <input type="text" name="website" />
+    </form>
+  </body>
+</html>
