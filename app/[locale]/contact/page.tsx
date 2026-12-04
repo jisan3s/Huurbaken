@@ -30,7 +30,7 @@ export default async function Contact({ params }: { params: Promise<{ locale: st
           <h2 className="text-2xl !text-white">{d.contactPage.sideTitle}</h2>
           <p className="mt-2 text-white/75">{d.contactPage.sideText}</p>
           <dl className="mt-6 space-y-4 text-[0.98rem]">
-            <div><dt className="text-sm text-white/55">Tel</dt><dd className="font-semibold">+49 30 1234 5678</dd></div>
+            <div><dt className="text-sm text-white/55">Tel</dt><dd className="font-semibold">+31 20 123 4567</dd></div>
             <div><dt className="text-sm text-white/55">E-mail</dt><dd className="font-semibold">hallo@huurbaken.example</dd></div>
             <div><dt className="text-sm text-white/55">{d.footer.company}</dt><dd className="font-semibold">{d.footer.address}</dd></div>
             <div><dt className="text-sm text-white/55">{locale === "nl" ? "Bereikbaar" : "Open"}</dt><dd className="font-semibold">{d.contactPage.hours}</dd></div>

@@ -1,6 +1,6 @@
 # Huurbaken
 
-Website for **Huurbaken**, a fictional German company that buys rented homes and buildings directly from their owners.
+Website for **Huurbaken**, a fictional Dutch company that buys rented homes and buildings directly from their owners.
 Primary goal: **property owners leave their details so Huurbaken can contact them.**
 
 Built for the Marstark 24-Hour Build Challenge. Everything (logo, copy, illustration) is original. Test data only.
@@ -8,8 +8,8 @@ Built for the Marstark 24-Hour Build Challenge. Everything (logo, copy, illustra
 - **Live:** https://huurbaken.netlify.app (redirects to `/nl` or `/en` by browser language)
 - **Repository:** https://github.com/jisan3s/Huurbaken
 - **Languages:** Dutch (default) and English, with a language switch that keeps you on the same page (`/nl/...`, `/en/...`)
-- **Market:** buys rented homes and buildings throughout the Netherlands and Germany
-- **Pages:** Home (hero + lead form, why, how it works, what we buy, FAQ, CTA), About, Contact (full lead form), Privacy, Impressum (German legal notice), branded 404
+- **Market:** buys rented homes and buildings throughout the Netherlands
+- **Pages:** Home (hero + lead form, why, how it works, what we buy, FAQ, CTA), About, Contact (full lead form), Privacy, Company details (KvK, VAT), branded 404
 
 ## Stack
 

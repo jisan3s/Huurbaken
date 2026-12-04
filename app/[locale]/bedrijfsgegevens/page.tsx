@@ -5,14 +5,14 @@ import { getDict, isLocale, pageAlternates } from "@/lib/i18n";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const d = getDict(locale).impressum;
-  return { title: d.title, description: d.description, alternates: pageAlternates(locale, "/impressum") };
+  const d = getDict(locale).companyInfo;
+  return { title: d.title, description: d.description, alternates: pageAlternates(locale, "/bedrijfsgegevens") };
 }
 
-export default async function Impressum({ params }: { params: Promise<{ locale: string }> }) {
+export default async function CompanyInfo({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const d = getDict(locale).impressum;
+  const d = getDict(locale).companyInfo;
   return (
     <article className="container-x max-w-3xl py-14 sm:py-20">
       <h1 className="text-4xl sm:text-5xl">{d.title}</h1>

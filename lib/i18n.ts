@@ -33,7 +33,7 @@ const nl = {
     eyebrow: "Wij kopen verhuurd vastgoed",
     title: "Uw verhuurde pand verkopen? Wij kopen het direct.",
     lead:
-      "Geen makelaar, geen bezichtigingen en geen leegstand. Huurbaken koopt woningen en panden mét de huurders erin, rechtstreeks van de eigenaar. Wij kopen in heel Nederland en Duitsland.",
+      "Geen makelaar, geen bezichtigingen en geen leegstand. Huurbaken koopt woningen en panden mét de huurders erin, rechtstreeks van de eigenaar. Wij kopen in heel Nederland.",
     bullets: [
       "Vrijblijvend bod binnen 48 uur",
       "Geen makelaarskosten of verborgen kosten",
@@ -116,7 +116,7 @@ const nl = {
       },
       {
         q: "Waar kopen jullie vastgoed?",
-        a: "In heel Nederland en Duitsland. Huurbaken is een Duits bedrijf met een vast team voor verhuurders in Nederland, dus u spreekt Nederlands met ons.",
+        a: "In heel Nederland, van Groningen tot Maastricht. Huurbaken is een Nederlands bedrijf met een vast aanspreekpunt per regio.",
       },
       {
         q: "Wat kost het mij om een bod aan te vragen?",
@@ -191,8 +191,8 @@ const nl = {
   },
   about: {
     title: "Over Huurbaken",
-    description: "Huurbaken koopt verhuurde woningen en panden direct van eigenaren in Nederland en Duitsland. Lees hoe wij werken en wat wij beloven.",
-    lead: "Huurbaken is een Duitse vastgoedkoper die verhuurde woningen en gebouwen rechtstreeks van eigenaren koopt, in Nederland en Duitsland. Dit is een fictief bedrijf voor een bouwopdracht.",
+    description: "Huurbaken koopt verhuurde woningen en panden direct van eigenaren in heel Nederland. Lees hoe wij werken en wat wij beloven.",
+    lead: "Huurbaken is een Nederlandse vastgoedkoper die verhuurde woningen en gebouwen rechtstreeks van eigenaren koopt, in heel Nederland. Dit is een fictief bedrijf voor een bouwopdracht.",
     sections: [
       {
         title: "Waarom 'Huurbaken'?",
@@ -238,24 +238,23 @@ const nl = {
     company: "Bedrijf",
     legal: "Juridisch",
     privacy: "Privacybeleid",
-    impressum: "Impressum",
+    companyInfo: "Bedrijfsgegevens",
     rights: "Alle rechten voorbehouden.",
     fictional: "Fictief bedrijf, gemaakt voor een bouwopdracht.",
-    address: "Musterstraße 12, 10117 Berlin, Duitsland",
+    address: "Voorbeeldstraat 12, 1012 AB Amsterdam, Nederland",
   },
-  impressum: {
-    title: "Impressum",
-    description: "Wettelijke bedrijfsgegevens van Huurbaken GmbH (fictief) volgens de Duitse Digitale-Dienstenwet (§ 5 DDG).",
-    intro: "Huurbaken is een fictief bedrijf voor een bouwopdracht. Alle gegevens hieronder zijn voorbeeldgegevens; zo zou het verplichte Duitse impressum van een echte versie eruitzien.",
+  companyInfo: {
+    title: "Bedrijfsgegevens",
+    description: "Bedrijfsgegevens van Huurbaken B.V. (fictief): adres, KvK-nummer en btw-identificatienummer.",
+    intro: "Huurbaken is een fictief bedrijf voor een bouwopdracht. Alle gegevens hieronder zijn voorbeeldgegevens; zo zouden de verplichte bedrijfsgegevens van een echte versie eruitzien.",
     rows: [
-      { label: "Bedrijf", value: "Huurbaken GmbH" },
-      { label: "Adres", value: "Musterstraße 12, 10117 Berlin, Duitsland" },
-      { label: "Vertegenwoordigd door", value: "Max Mustermann (directeur)" },
-      { label: "Handelsregister", value: "Amtsgericht Charlottenburg, HRB 000000 (voorbeeld)" },
-      { label: "Btw-nummer", value: "DE000000000 (voorbeeld)" },
-      { label: "Telefoon", value: "+49 30 1234 5678" },
+      { label: "Bedrijf", value: "Huurbaken B.V." },
+      { label: "Adres", value: "Voorbeeldstraat 12, 1012 AB Amsterdam, Nederland" },
+      { label: "Directeur", value: "Jan Jansen" },
+      { label: "KvK-nummer", value: "00000000 (voorbeeld)" },
+      { label: "Btw-identificatienummer", value: "NL000000000B01 (voorbeeld)" },
+      { label: "Telefoon", value: "+31 20 123 4567" },
       { label: "E-mail", value: "hallo@huurbaken.example" },
-      { label: "Verantwoordelijk voor de inhoud", value: "Max Mustermann, adres als boven" },
     ],
   },
   notFound: {
@@ -292,7 +291,7 @@ const en: Dict = {
     eyebrow: "We buy rented property",
     title: "Selling your rented property? We buy it directly.",
     lead:
-      "No agent, no viewings and no vacancy. Huurbaken buys homes and buildings with the tenants in place, straight from the owner. We buy throughout the Netherlands and Germany.",
+      "No agent, no viewings and no vacancy. Huurbaken buys homes and buildings with the tenants in place, straight from the owner. We buy throughout the Netherlands.",
     bullets: [
       "No-obligation offer within 48 hours",
       "No agent fees or hidden costs",
@@ -375,7 +374,7 @@ const en: Dict = {
       },
       {
         q: "Where do you buy property?",
-        a: "Throughout the Netherlands and Germany. Huurbaken is a German company with a dedicated team for landlords in the Netherlands, so you can speak Dutch or English with us.",
+        a: "Throughout the Netherlands, from Groningen to Maastricht. Huurbaken is a Dutch company with a dedicated contact for each region, and you can speak Dutch or English with us.",
       },
       {
         q: "What does it cost me to request an offer?",
@@ -450,8 +449,8 @@ const en: Dict = {
   },
   about: {
     title: "About Huurbaken",
-    description: "Huurbaken buys rented homes and buildings directly from owners in the Netherlands and Germany. Read how we work and what we promise.",
-    lead: "Huurbaken is a German property buyer that purchases rented homes and buildings directly from owners in the Netherlands and Germany. This is a fictional company created for a build challenge.",
+    description: "Huurbaken buys rented homes and buildings directly from owners throughout the Netherlands. Read how we work and what we promise.",
+    lead: "Huurbaken is a Dutch property buyer that purchases rented homes and buildings directly from owners throughout the Netherlands. This is a fictional company created for a build challenge.",
     sections: [
       {
         title: "Why 'Huurbaken'?",
@@ -497,24 +496,23 @@ const en: Dict = {
     company: "Company",
     legal: "Legal",
     privacy: "Privacy policy",
-    impressum: "Legal notice (Impressum)",
+    companyInfo: "Company details",
     rights: "All rights reserved.",
     fictional: "Fictional company, created for a build challenge.",
-    address: "Musterstraße 12, 10117 Berlin, Germany",
+    address: "Voorbeeldstraat 12, 1012 AB Amsterdam, the Netherlands",
   },
-  impressum: {
-    title: "Legal notice (Impressum)",
-    description: "Legal company details of Huurbaken GmbH (fictional) as required by the German Digital Services Act (§ 5 DDG).",
-    intro: "Huurbaken is a fictional company created for a build challenge. All details below are placeholders; this is how the mandatory German legal notice of a real version would look.",
+  companyInfo: {
+    title: "Company details",
+    description: "Company details of Huurbaken B.V. (fictional): address, Chamber of Commerce (KvK) number and VAT ID.",
+    intro: "Huurbaken is a fictional company created for a build challenge. All details below are placeholders; this is how the mandatory company details of a real version would look.",
     rows: [
-      { label: "Company", value: "Huurbaken GmbH" },
-      { label: "Address", value: "Musterstraße 12, 10117 Berlin, Germany" },
-      { label: "Represented by", value: "Max Mustermann (managing director)" },
-      { label: "Commercial register", value: "Amtsgericht Charlottenburg, HRB 000000 (placeholder)" },
-      { label: "VAT ID", value: "DE000000000 (placeholder)" },
-      { label: "Phone", value: "+49 30 1234 5678" },
+      { label: "Company", value: "Huurbaken B.V." },
+      { label: "Address", value: "Voorbeeldstraat 12, 1012 AB Amsterdam, the Netherlands" },
+      { label: "Managing director", value: "Jan Jansen" },
+      { label: "Chamber of Commerce (KvK)", value: "00000000 (placeholder)" },
+      { label: "VAT ID", value: "NL000000000B01 (placeholder)" },
+      { label: "Phone", value: "+31 20 123 4567" },
       { label: "Email", value: "hallo@huurbaken.example" },
-      { label: "Responsible for content", value: "Max Mustermann, address as above" },
     ],
   },
   notFound: {
