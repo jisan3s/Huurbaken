@@ -5,9 +5,11 @@ Primary goal: **property owners leave their details so Huurbaken can contact the
 
 Built for the Marstark 24-Hour Build Challenge. Everything (logo, copy, illustration) is original. Test data only.
 
-- **Live:** _add your HTTPS URL here_
+- **Live:** https://huurbaken.netlify.app (redirects to `/nl` or `/en` by browser language)
+- **Repository:** https://github.com/jisan3s/Huurbaken
 - **Languages:** Dutch (default) and English, with a language switch that keeps you on the same page (`/nl/...`, `/en/...`)
-- **Pages:** Home (hero + lead form, why, how it works, what we buy, FAQ, CTA), About, Contact (full lead form), Privacy
+- **Market:** buys rented homes and buildings throughout the Netherlands and Germany
+- **Pages:** Home (hero + lead form, why, how it works, what we buy, FAQ, CTA), About, Contact (full lead form), Privacy, Impressum (German legal notice), branded 404
 
 ## Stack
 
@@ -24,8 +26,8 @@ Favicon: `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`, `public/icon-1
 | Baken Navy | `#0F2A43` | Primary, text, header/hero |
 | Navy deep | `#091C2E` | Footer |
 | Beacon Amber | `#F4A62A` | Primary buttons, accents |
-| Amber deep | `#C9820B` | Wordmark accent on light backgrounds |
-| Canal Teal | `#2B7A78` | Secondary accent, eyebrows |
+| Amber deep | `#9A6204` | Wordmark accent and icons on light backgrounds (4.7:1 on Paper) |
+| Canal Teal | `#246A68` | Secondary accent, eyebrows (5.2:1 on Paper 2) |
 | Paper | `#F8F5EF` | Page background |
 | Ink | `#1D2A38` | Body text |
 
@@ -36,10 +38,17 @@ Favicon: `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`, `public/icon-1
 `components/LeadForm.tsx` validates on the client and `app/api/leads/route.ts` validates again on the server with the same Zod schema (`lib/schema.ts`).
 Spam protection: hidden honeypot field and a small per-IP rate limit. Accessible: labels, `aria-invalid`, focus on first error, live success state.
 
-Every valid lead is logged server-side (`[lead] {...}`). Optionally set environment variables (see `.env.example`) to also:
+### Where leads go
 
-- **Store in Supabase:** create the table below and set `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`
-- **Email a notification via Resend:** set `RESEND_API_KEY` + `LEADS_TO_EMAIL` (+ `LEADS_FROM_EMAIL`)
+The API route is the single entry point: it validates, rate-limits, then delivers each lead to every channel that applies.
+
+| Channel | Setup | Result |
+|---|---|---|
+| **Netlify Forms** (default on Netlify) | Netlify UI → Forms → **Enable form detection**, redeploy. Then Forms → Notifications → add an email notification. | Every lead is listed under Forms → `lead` and emailed to the business. Form definition: `public/__forms.html`. |
+| Resend email (optional) | `RESEND_API_KEY` + `LEADS_TO_EMAIL` (+ `LEADS_FROM_EMAIL`) | Formatted notification email per lead |
+| Supabase (optional) | Create the table below, set `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` | Row in the `leads` table |
+
+The owner only sees "we have received your request" when at least one channel accepted the lead; otherwise the form shows an error so no lead is silently lost. Every lead is also logged server-side (`[lead] {...}`). In local development no channel applies, so leads are only logged. Set `NETLIFY_FORMS=off` to skip Netlify Forms.
 
 ```sql
 create table leads (
@@ -69,4 +78,18 @@ Live at https://huurbaken.netlify.app. Build settings come from `netlify.toml`; 
 
 ## SEO and quality
 
-Per-language metadata, `hreflang` alternates, canonical URLs, `sitemap.xml`, `robots.txt`, Organization and FAQ JSON-LD, semantic HTML, skip link, visible focus states, reduced-motion support, responsive from 320 px up.
+Per-page titles and meta descriptions, `hreflang` alternates (nl, en, x-default), canonical URLs, `sitemap.xml`, `robots.txt`, Organization and FAQ JSON-LD, semantic HTML, skip link, visible focus states, reduced-motion support, responsive from 320 px up.
+Lighthouse (production build): Accessibility 100, Best Practices 100, SEO 100; Performance 96–100.
+
+## Key decisions
+
+- **Form first.** The lead form sits in the hero on every screen size: the site exists to collect owner details, so the shortest path wins (4 required fields + consent). The contact page has the longer form for owners who want a sharper offer.
+- **One validation schema** (`lib/schema.ts`) shared by browser and server, so error messages and rules can never drift apart.
+- **Honest delivery.** The success message is only shown when the lead reached the business (see *Where leads go*).
+- **Static where possible.** All pages are pre-rendered per language; only the lead API runs on the server.
+- **Language in the URL** (`/nl`, `/en`) rather than a cookie, so every page is shareable and indexable in both languages; the switch keeps you on the same page and scroll position.
+- **Original brand.** Beacon-house logo, Fraunces + Inter, navy/amber palette chosen to feel established and calm for a large financial decision; all colours used for text meet WCAG AA.
+
+## How it was built
+
+Built with an AI coding agent (Claude Code) as a pair: the agent wrote and refactored code, while every change was checked in a real browser (form flows in both languages, 390 px / 768 px / desktop, keyboard and screen-reader labels), with Lighthouse, and against the live Netlify deploy before it was considered done.
